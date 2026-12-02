@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: reactive-task-manager
+  r2dbc:
+    url: ${R2DBC_URL:r2dbc:h2:mem:///taskdb;DB_CLOSE_DELAY=-1}
+    username: ${R2DBC_USER:sa}
+    password: ${R2DBC_PASSWORD:}
+    pool:
+      initial-size: 10
+      max-size: 30
+      max-idle-time: 15m
+  sql:
+    init:
+      mode: always
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:ChangeThisToA256BitMinimumSecretKeyForProductionUse123456}
+    expiration-ms: 3600000
+  scheduler:
+    poll-interval-ms: 5000
+    max-concurrency: 8
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}
